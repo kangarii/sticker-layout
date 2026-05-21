@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticker Layout Generator</title>
+
+    <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Syne", "sans-serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icon.png" />
+  </head>
+
+  <body
+    class="font-body bg-[var(--bg-app)] text-[var(--text-primary)] transition-colors duration-300"
+  >
+    <!-- ========== TOP NAVBAR ========== -->
+    <header
+      class="navbar fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3 border-b border-[var(--border)]"
+    >
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div
+          class="logo-icon w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
+        >
+          S
+        </div>
+        <span class="font-display text-xl font-bold text-[var(--text-primary)]"
+          >Sticker Layout - Free</span
+        >
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Sticker count indicator -->
+        <div
+          class="count-badge hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+          ></span>
+          <span id="stickerCountLabel">0 sticker dimuat</span>
+        </div>
+
+        <!-- Dark mode toggle -->
+        <button
+          id="themeToggle"
+          class="icon-btn p-2 rounded-lg"
+          title="Toggle dark/light mode"
+        >
+          <svg
+            id="iconSun"
+            class="w-5 h-5 hidden"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707.707M6.343 6.343l-.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+            />
+          </svg>
+          <svg
+            id="iconMoon"
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+        </button>
+
+        <!-- Print -->
+        <button
+          id="btnPrint"
+          class="icon-btn p-2 rounded-lg"
+          title="Print layout"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+            />
+          </svg>
+        </button>
+
+        <!-- Download PNG -->
+        <button
+          id="btnDownload"
+          class="action-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
+          </svg>
+          Download PNG
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== MAIN LAYOUT ========== -->
+    <div class="main-layout pt-14 flex h-screen overflow-hidden">
+      <!-- ===== SIDEBAR ===== -->
+      <aside
+        class="sidebar w-72 flex-shrink-0 overflow-y-auto border-r border-[var(--border)] flex flex-col"
+      >
+        <!-- Upload Section -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Sticker Upload
+          </h3>
+
+          <!-- Drop zone -->
+          <div
+            id="dropZone"
+            class="drop-zone rounded-xl p-4 text-center cursor-pointer transition-all duration-200 mb-3"
+          >
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              multiple
+              class="hidden"
+            />
+            <div
+              class="drop-icon w-10 h-10 rounded-xl mx-auto mb-2 flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                />
+              </svg>
+            </div>
+            <p class="text-xs font-medium text-[var(--text-secondary)]">
+              Drop gambar disini
+            </p>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">
+              atau klik untuk browse
+            </p>
+          </div>
+
+          <!-- Thumbnail preview grid -->
+          <div
+            id="thumbnailGrid"
+            class="grid grid-cols-4 gap-1.5 max-h-32 overflow-y-auto"
+          ></div>
+
+          <!-- Upload actions -->
+          <div class="flex gap-2 mt-2">
+            <button
+              id="btnClearStickers"
+              class="flex-1 text-xs py-1.5 rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors"
+            >
+              Hapus Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Paper Size Section -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Ukuran Kertas
+          </h3>
+
+          <!-- Preset buttons -->
+          <div class="grid grid-cols-3 gap-1.5 mb-3" id="paperPresets">
+            <button
+              class="preset-btn active text-xs py-1.5 rounded-lg font-medium"
+              data-preset="A4"
+            >
+              A4
+            </button>
+            <button
+              class="preset-btn text-xs py-1.5 rounded-lg font-medium"
+              data-preset="A5"
+            >
+              A5
+            </button>
+            <button
+              class="preset-btn text-xs py-1.5 rounded-lg font-medium"
+              data-preset="Letter"
+            >
+              Letter
+            </button>
+            <button
+              class="preset-btn text-xs py-1.5 rounded-lg font-medium"
+              data-preset="A3"
+            >
+              A3
+            </button>
+            <button
+              class="preset-btn text-xs py-1.5 rounded-lg font-medium"
+              data-preset="A3+"
+            >
+              A3+
+            </button>
+            <button
+              class="preset-btn text-xs py-1.5 rounded-lg font-medium"
+              data-preset="Custom"
+            >
+              Custom
+            </button>
+          </div>
+
+          <!-- Unit selector -->
+          <div class="flex gap-1 mb-3 p-1 rounded-lg bg-[var(--bg-input)]">
+            <button
+              class="unit-btn flex-1 text-xs py-1 rounded-md font-medium active"
+              data-unit="mm"
+            >
+              mm
+            </button>
+            <button
+              class="unit-btn flex-1 text-xs py-1 rounded-md font-medium"
+              data-unit="cm"
+            >
+              cm
+            </button>
+            <button
+              class="unit-btn flex-1 text-xs py-1 rounded-md font-medium"
+              data-unit="px"
+            >
+              px
+            </button>
+          </div>
+
+          <!-- W/H inputs -->
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="label-xs">Lebar</label>
+              <input
+                type="number"
+                id="paperWidth"
+                class="input-field w-full text-sm"
+                value="210"
+                min="1"
+              />
+            </div>
+            <div>
+              <label class="label-xs">Tinggi</label>
+              <input
+                type="number"
+                id="paperHeight"
+                class="input-field w-full text-sm"
+                value="297"
+                min="1"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticker Size Section -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Ukuran Sticker
+          </h3>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <div>
+              <label class="label-xs">Lebar</label>
+              <input
+                type="number"
+                id="stickerWidth"
+                class="input-field w-full text-sm"
+                value="50"
+                min="1"
+              />
+            </div>
+            <div>
+              <label class="label-xs">Tinggi</label>
+              <input
+                type="number"
+                id="stickerHeight"
+                class="input-field w-full text-sm"
+                value="50"
+                min="1"
+              />
+            </div>
+          </div>
+          <!-- Lock aspect ratio -->
+          <label class="flex items-center gap-2 cursor-pointer mt-1">
+            <div class="toggle-wrap relative">
+              <input type="checkbox" id="lockAspect" class="sr-only" />
+              <div
+                class="toggle-track w-9 h-5 rounded-full transition-colors"
+              ></div>
+              <div
+                class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
+              ></div>
+            </div>
+            <span class="text-xs text-[var(--text-secondary)]"
+              >Lock aspect ratio</span
+            >
+          </label>
+        </div>
+
+        <!-- Gap Section -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Jarak / Gap
+          </h3>
+          <div class="space-y-2">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="label-xs">Horizontal</label>
+                <span
+                  class="text-xs font-mono text-[var(--text-muted)]"
+                  id="gapHLabel"
+                  >5 mm</span
+                >
+              </div>
+              <input
+                type="range"
+                id="gapH"
+                class="range-slider w-full"
+                min="0"
+                max="50"
+                value="5"
+              />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="label-xs">Vertikal</label>
+                <span
+                  class="text-xs font-mono text-[var(--text-muted)]"
+                  id="gapVLabel"
+                  >5 mm</span
+                >
+              </div>
+              <input
+                type="range"
+                id="gapV"
+                class="range-slider w-full"
+                min="0"
+                max="50"
+                value="5"
+              />
+            </div>
+            <!-- Margin -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="label-xs">Margin Kertas</label>
+                <span
+                  class="text-xs font-mono text-[var(--text-muted)]"
+                  id="marginLabel"
+                  >5 mm</span
+                >
+              </div>
+              <input
+                type="range"
+                id="paperMargin"
+                class="range-slider w-full"
+                min="0"
+                max="30"
+                value="5"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Background Section -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Background Kertas
+          </h3>
+          <div class="flex items-center gap-2 mb-2">
+            <input
+              type="color"
+              id="bgColor"
+              class="color-input"
+              value="#ffffff"
+            />
+            <input
+              type="text"
+              id="bgColorText"
+              class="input-field flex-1 text-xs font-mono"
+              value="#ffffff"
+              placeholder="#ffffff"
+            />
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <div class="toggle-wrap relative">
+              <input type="checkbox" id="bgTransparent" class="sr-only" />
+              <div
+                class="toggle-track w-9 h-5 rounded-full transition-colors"
+              ></div>
+              <div
+                class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
+              ></div>
+            </div>
+            <span class="text-xs text-[var(--text-secondary)]"
+              >Background transparan</span
+            >
+          </label>
+        </div>
+
+        <!-- Display Options -->
+        <div class="sidebar-section p-4 border-b border-[var(--border)]">
+          <h3
+            class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
+          >
+            Tampilan
+          </h3>
+          <label class="flex items-center gap-2 cursor-pointer mb-2">
+            <div class="toggle-wrap relative">
+              <input type="checkbox" id="showGrid" class="sr-only" checked />
+              <div
+                class="toggle-track w-9 h-5 rounded-full transition-colors"
+              ></div>
+              <div
+                class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
+              ></div>
+            </div>
+            <span class="text-xs text-[var(--text-secondary)]">Snap grid</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <div class="toggle-wrap relative">
+              <input type="checkbox" id="showRuler" class="sr-only" checked />
+              <div
+                class="toggle-track w-9 h-5 rounded-full transition-colors"
+              ></div>
+              <div
+                class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
+              ></div>
+            </div>
+            <span class="text-xs text-[var(--text-secondary)]"
+              >Tampilkan ruler</span
+            >
+          </label>
+        </div>
+
+        <!-- Reset -->
+        <div class="p-4 mt-auto">
+          <button
+            id="btnReset"
+            class="reset-btn w-full py-2 rounded-xl text-sm font-semibold transition-all"
+          >
+            ↺ Reset Layout
+          </button>
+        </div>
+        <!-- footer -->
+        <footer
+          class="flex flex-col gap-2 items-center justify-center items-center text-xs pb-3 font-semibold text-gray-700"
+        >
+          <p>Made with ♥ by :</p>
+          <a href="https://instagram.com/kangujnx" target="_blank">kangujnx</a>
+        </footer>
+      </aside>
+
+      <!-- ===== PREVIEW AREA ===== -->
+      <main class="flex-1 flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
+        <!-- Canvas toolbar -->
+        <div
+          class="canvas-toolbar flex items-center justify-between px-4 py-2 border-b border-[var(--border)]"
+        >
+          <div class="flex items-center gap-3">
+            <!-- Zoom controls -->
+            <div
+              class="flex items-center gap-1 rounded-lg bg-[var(--bg-input)] p-1"
+            >
+              <button
+                id="btnZoomOut"
+                class="zoom-btn w-7 h-7 rounded-md flex items-center justify-center text-sm"
+              >
+                −
+              </button>
+              <span
+                id="zoomLabel"
+                class="text-xs font-mono px-2 min-w-[3rem] text-center text-[var(--text-secondary)]"
+                >100%</span
+              >
+              <button
+                id="btnZoomIn"
+                class="zoom-btn w-7 h-7 rounded-md flex items-center justify-center text-sm"
+              >
+                +
+              </button>
+            </div>
+            <button
+              id="btnZoomFit"
+              class="text-xs px-2 py-1 rounded-md border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors"
+            >
+              Fit
+            </button>
+          </div>
+
+          <!-- Info badges -->
+          <div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <span
+              id="gridInfoLabel"
+              class="px-2 py-1 rounded-md bg-[var(--bg-input)]"
+              >— kolom × — baris</span
+            >
+            <span
+              id="fitCountLabel"
+              class="px-2 py-1 rounded-md bg-[var(--bg-input)]"
+              >— sticker muat</span
+            >
+          </div>
+        </div>
+
+        <!-- Ruler + Canvas Wrapper -->
+        <div
+          id="canvasWrapper"
+          class="flex-1 overflow-auto relative p-8"
+          style="background: var(--bg-canvas)"
+        >
+          <!-- Corner box (intersection of rulers) -->
+          <div
+            id="rulerCorner"
+            class="ruler-corner absolute top-8 left-8 w-6 h-6 z-10 bg-[var(--bg-app)] border-r border-b border-[var(--border)]"
+          ></div>
+
+          <!-- Horizontal Ruler -->
+          <canvas
+            id="rulerH"
+            class="ruler-h absolute top-8 left-[3.5rem] h-6 z-10 pointer-events-none"
+          ></canvas>
+
+          <!-- Vertical Ruler -->
+          <canvas
+            id="rulerV"
+            class="ruler-v absolute top-[3.5rem] left-8 w-6 z-10 pointer-events-none"
+          ></canvas>
+
+          <!-- Paper canvas container (with zoom transform origin) -->
+          <div
+            id="canvasContainer"
+            class="ml-6 mt-6 relative inline-block"
+            style="transform-origin: top left"
+          >
+            <!-- The actual paper DOM element -->
+            <div
+              id="paperEl"
+              class="paper-sheet relative overflow-hidden select-none"
+              style="background: #ffffff"
+            >
+              <!-- Sticker items will be injected here -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========== PRINT ONLY AREA ========== -->
+    <div id="printArea" class="hidden print:block"></div>
+
+    <!-- ========== LOADING OVERLAY ========== -->
+    <div
+      id="loadingOverlay"
+      class="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 hidden"
+    >
+      <div
+        class="bg-[var(--bg-card)] rounded-2xl p-6 flex flex-col items-center gap-3 shadow-2xl"
+      >
+        <div
+          class="spinner w-10 h-10 rounded-full border-4 border-[var(--border)] border-t-[var(--accent)]"
+        ></div>
+        <p class="text-sm font-medium text-[var(--text-primary)]">
+          Memproses...
+        </p>
+      </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
