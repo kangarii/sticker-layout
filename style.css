@@ -1,66 +1,43 @@
-/* ===========================================
-   StickerPress — style.css
-   Custom CSS variables + component overrides
-   =========================================== */
-
-/* -------- CSS VARIABLES (Light Theme) -------- */
 :root {
-  --accent: #f97316; /* orange-500 */
-  --accent-light: #fed7aa; /* orange-200 */
-  --accent-dark: #c2410c; /* orange-700 */
-
+  --accent: #f97316;
+  --accent-light: #fed7aa;
+  --accent-dark: #c2410c;
   --bg-app: #f8f7f5;
   --bg-canvas: #ede9e4;
   --bg-card: #ffffff;
   --bg-input: #f1efec;
   --bg-hover: #e8e5e1;
-
   --text-primary: #1c1917;
   --text-secondary: #57534e;
   --text-muted: #a8a29e;
-
   --border: #e7e5e4;
   --border-strong: #d6d3d1;
-
   --shadow-paper: 0 8px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-
   --ruler-bg: #f8f7f5;
   --ruler-tick: #a8a29e;
 }
-
-/* -------- Dark Theme -------- */
 html.dark {
   --bg-app: #141312;
   --bg-canvas: #0e0d0c;
   --bg-card: #1e1c1b;
   --bg-input: #2a2826;
   --bg-hover: #312f2d;
-
   --text-primary: #fafaf9;
   --text-secondary: #a8a29e;
   --text-muted: #57534e;
-
   --border: #2a2826;
   --border-strong: #3d3a37;
-
   --shadow-paper: 0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
-
   --ruler-bg: #1e1c1b;
   --ruler-tick: #57534e;
 }
-
-/* -------- Base -------- */
 * {
   box-sizing: border-box;
 }
-
 body {
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-/* -------- Scrollbar -------- */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -72,29 +49,20 @@ body {
   background: var(--border-strong);
   border-radius: 999px;
 }
-
-/* -------- Navbar -------- */
 .navbar {
   background: var(--bg-card);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
-
-/* -------- Logo Icon -------- */
 .logo-icon {
   background: linear-gradient(135deg, var(--accent), #fb923c);
   font-family: "Syne", sans-serif;
   font-size: 14px;
   font-weight: 800;
 }
-
-/* -------- Count badge -------- */
 .count-badge {
   background: var(--bg-input);
   color: var(--text-secondary);
 }
-
-/* -------- Icon button -------- */
 .icon-btn {
   color: var(--text-secondary);
   transition:
@@ -105,8 +73,6 @@ body {
   background: var(--bg-hover);
   color: var(--text-primary);
 }
-
-/* -------- Action button -------- */
 .action-btn {
   background: var(--accent);
   color: white;
@@ -120,19 +86,13 @@ body {
 .action-btn:active {
   transform: scale(0.97);
 }
-
-/* -------- Sidebar -------- */
 .sidebar {
   background: var(--bg-card);
 }
-
-/* -------- Section title -------- */
 .section-title {
   color: var(--text-muted);
   letter-spacing: 0.1em;
 }
-
-/* -------- Drop Zone -------- */
 .drop-zone {
   border: 2px dashed var(--border-strong);
   background: var(--bg-input);
@@ -163,7 +123,7 @@ html.dark .drop-zone.drag-over {
   color: var(--accent-dark);
 }
 
-/* -------- Thumbnail -------- */
+/* ---- Thumbnail ---- */
 .thumb-item {
   position: relative;
   aspect-ratio: 1;
@@ -202,7 +162,40 @@ html.dark .drop-zone.drag-over {
   display: flex;
 }
 
-/* -------- Preset buttons -------- */
+/* ---- Individual size badge on thumb ---- */
+.thumb-size-badge {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  right: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 7px;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 0 0 4px 4px;
+  font-family: monospace;
+  line-height: 1.3;
+}
+.thumb-edit-btn {
+  display: none;
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 9px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.thumb-item:hover .thumb-edit-btn {
+  display: flex;
+}
+
 .preset-btn {
   border: 1.5px solid var(--border);
   background: var(--bg-input);
@@ -218,8 +211,6 @@ html.dark .drop-zone.drag-over {
   border-color: var(--accent);
   color: white;
 }
-
-/* -------- Unit buttons -------- */
 .unit-btn {
   color: var(--text-muted);
   transition: all 0.15s;
@@ -230,8 +221,6 @@ html.dark .drop-zone.drag-over {
   font-weight: 600;
   box-shadow: var(--shadow-sm);
 }
-
-/* -------- Toggle -------- */
 .toggle-track {
   background: var(--border-strong);
   transition: background 0.2s;
@@ -245,8 +234,6 @@ input[type="checkbox"]:checked ~ .toggle-track {
 input[type="checkbox"]:checked ~ .toggle-thumb {
   transform: translateX(16px);
 }
-
-/* -------- Input fields -------- */
 .input-field {
   background: var(--bg-input);
   border: 1.5px solid var(--border);
@@ -261,8 +248,6 @@ input[type="checkbox"]:checked ~ .toggle-thumb {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
 }
-
-/* -------- Label xs -------- */
 .label-xs {
   display: block;
   font-size: 10px;
@@ -272,8 +257,6 @@ input[type="checkbox"]:checked ~ .toggle-thumb {
   letter-spacing: 0.06em;
   margin-bottom: 4px;
 }
-
-/* -------- Range slider -------- */
 .range-slider {
   -webkit-appearance: none;
   width: 100%;
@@ -297,8 +280,6 @@ input[type="checkbox"]:checked ~ .toggle-thumb {
 .range-slider::-webkit-slider-thumb:hover {
   transform: scale(1.2);
 }
-
-/* -------- Color input -------- */
 .color-input {
   width: 36px;
   height: 36px;
@@ -316,8 +297,6 @@ input[type="checkbox"]:checked ~ .toggle-thumb {
   border-radius: 5px;
   border: none;
 }
-
-/* -------- Reset button -------- */
 .reset-btn {
   border: 1.5px solid var(--border-strong);
   background: var(--bg-input);
@@ -331,14 +310,10 @@ input[type="checkbox"]:checked ~ .toggle-thumb {
 html.dark .reset-btn:hover {
   background: #2d1111;
 }
-
-/* -------- Canvas toolbar -------- */
 .canvas-toolbar {
   background: var(--bg-card);
   min-height: 44px;
 }
-
-/* -------- Zoom buttons -------- */
 .zoom-btn {
   background: transparent;
   color: var(--text-secondary);
@@ -355,14 +330,10 @@ html.dark .reset-btn:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
 }
-
-/* -------- Paper sheet -------- */
 .paper-sheet {
   box-shadow: var(--shadow-paper);
   transition: box-shadow 0.3s;
 }
-
-/* -------- Sticker items -------- */
 .sticker-item {
   position: absolute;
   overflow: hidden;
@@ -392,16 +363,12 @@ html.dark .reset-btn:hover {
   pointer-events: none;
   display: block;
 }
-
-/* -------- Ruler canvases -------- */
 .ruler-h,
 .ruler-v {
   background: var(--ruler-bg);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
-
-/* -------- Transparent checkerboard -------- */
 .transparent-bg {
   background-image:
     linear-gradient(45deg, #ccc 25%, transparent 25%),
@@ -415,8 +382,6 @@ html.dark .reset-btn:hover {
     6px -6px,
     -6px 0px;
 }
-
-/* -------- Spinner -------- */
 .spinner {
   animation: spin 0.8s linear infinite;
 }
@@ -425,8 +390,6 @@ html.dark .reset-btn:hover {
     transform: rotate(360deg);
   }
 }
-
-/* -------- Grid overlay (snap) -------- */
 .grid-overlay {
   position: absolute;
   inset: 0;
@@ -437,8 +400,6 @@ html.dark .reset-btn:hover {
   background-size: var(--grid-size-x, 50px) var(--grid-size-y, 50px);
   z-index: 0;
 }
-
-/* -------- Print styles -------- */
 @media print {
   body > *:not(#printArea) {
     display: none !important;
@@ -457,11 +418,89 @@ html.dark .reset-btn:hover {
     page-break-inside: avoid;
   }
 }
-
-/* -------- Transitions -------- */
 .sidebar-section {
   transition: background 0.2s;
 }
 .sidebar-section:hover {
   background: var(--bg-input);
+}
+
+/* ---- Mode toggle ---- */
+.mode-tab {
+  flex: 1;
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  color: var(--text-muted);
+}
+.mode-tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ---- Individual size panel ---- */
+#individualSizePanel {
+  display: none;
+}
+#individualSizePanel.visible {
+  display: block;
+}
+#fixedSizePanel.hidden-panel {
+  display: none;
+}
+
+.sticker-size-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sticker-size-row:last-child {
+  border-bottom: none;
+}
+.sticker-size-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sticker-size-name {
+  flex: 1;
+  font-size: 10px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sticker-size-input {
+  width: 46px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 5px;
+  color: var(--text-primary);
+  font-size: 10px;
+  outline: none;
+  font-family: monospace;
+  text-align: center;
+}
+.sticker-size-input:focus {
+  border-color: var(--accent);
+}
+.sticker-size-sep {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* ---- Selected sticker highlight in individual mode ---- */
+.thumb-item.size-active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3);
 }

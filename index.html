@@ -4,16 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sticker Layout Generator</title>
-
-    <!-- Google Fonts: Syne (display) + DM Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -28,20 +24,524 @@
         },
       };
     </script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="icon.png" />
   </head>
+  <!-- <style>
+    :root {
+      --accent: #f97316;
+      --accent-light: #fed7aa;
+      --accent-dark: #c2410c;
+      --bg-app: #f8f7f5;
+      --bg-canvas: #ede9e4;
+      --bg-card: #ffffff;
+      --bg-input: #f1efec;
+      --bg-hover: #e8e5e1;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #a8a29e;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --shadow-paper:
+        0 8px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --ruler-bg: #f8f7f5;
+      --ruler-tick: #a8a29e;
+    }
+    html.dark {
+      --bg-app: #141312;
+      --bg-canvas: #0e0d0c;
+      --bg-card: #1e1c1b;
+      --bg-input: #2a2826;
+      --bg-hover: #312f2d;
+      --text-primary: #fafaf9;
+      --text-secondary: #a8a29e;
+      --text-muted: #57534e;
+      --border: #2a2826;
+      --border-strong: #3d3a37;
+      --shadow-paper:
+        0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+      --ruler-bg: #1e1c1b;
+      --ruler-tick: #57534e;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    .navbar {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      font-family: "Syne", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .count-badge {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+    }
+    .icon-btn {
+      color: var(--text-secondary);
+      transition:
+        background 0.15s,
+        color 0.15s;
+    }
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .action-btn {
+      background: var(--accent);
+      color: white;
+      transition:
+        background 0.15s,
+        transform 0.1s;
+    }
+    .action-btn:hover {
+      background: var(--accent-dark);
+    }
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+    .sidebar {
+      background: var(--bg-card);
+    }
+    .section-title {
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+    .drop-zone {
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+    }
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: var(--accent);
+      background: #fff7ed;
+    }
+    html.dark .drop-zone:hover,
+    html.dark .drop-zone.drag-over {
+      background: #2a1a0a;
+    }
+    .drop-icon {
+      background: var(--bg-hover);
+      color: var(--text-secondary);
+      transition:
+        background 0.2s,
+        color 0.2s;
+    }
+    .drop-zone:hover .drop-icon,
+    .drop-zone.drag-over .drop-icon {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
 
+    /* ---- Thumbnail ---- */
+    .thumb-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      transition: border-color 0.15s;
+    }
+    .thumb-item:hover {
+      border-color: var(--accent);
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-item .thumb-remove {
+      display: none;
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      font-size: 9px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .thumb-item:hover .thumb-remove {
+      display: flex;
+    }
+
+    /* ---- Individual size badge on thumb ---- */
+    .thumb-size-badge {
+      position: absolute;
+      bottom: 1px;
+      left: 1px;
+      right: 1px;
+      background: rgba(0, 0, 0, 0.55);
+      color: white;
+      font-size: 7px;
+      text-align: center;
+      padding: 1px 2px;
+      border-radius: 0 0 4px 4px;
+      font-family: monospace;
+      line-height: 1.3;
+    }
+    .thumb-edit-btn {
+      display: none;
+      position: absolute;
+      bottom: 1px;
+      left: 1px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-size: 9px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .thumb-item:hover .thumb-edit-btn {
+      display: flex;
+    }
+
+    .preset-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .unit-btn {
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .unit-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .toggle-track {
+      background: var(--border-strong);
+      transition: background 0.2s;
+    }
+    input[type="checkbox"]:checked ~ .toggle-track {
+      background: var(--accent);
+    }
+    .toggle-thumb {
+      transition: transform 0.2s;
+    }
+    input[type="checkbox"]:checked ~ .toggle-thumb {
+      transform: translateX(16px);
+    }
+    .input-field {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+      font-family: "DM Sans", sans-serif;
+    }
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    }
+    .label-xs {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .range-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    .color-input {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      padding: 2px;
+      cursor: pointer;
+      background: none;
+      overflow: hidden;
+    }
+    .color-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    .color-input::-webkit-color-swatch {
+      border-radius: 5px;
+      border: none;
+    }
+    .reset-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+    }
+    .reset-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: #fef2f2;
+    }
+    html.dark .reset-btn:hover {
+      background: #2d1111;
+    }
+    .canvas-toolbar {
+      background: var(--bg-card);
+      min-height: 44px;
+    }
+    .zoom-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition:
+        background 0.15s,
+        color 0.15s;
+      border-radius: 6px;
+    }
+    .zoom-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .paper-sheet {
+      box-shadow: var(--shadow-paper);
+      transition: box-shadow 0.3s;
+    }
+    .sticker-item {
+      position: absolute;
+      overflow: hidden;
+      cursor: grab;
+      border-radius: 4px;
+      transition:
+        box-shadow 0.15s,
+        outline 0.1s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .sticker-item:hover {
+      z-index: 10;
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .sticker-item.dragging {
+      cursor: grabbing;
+      z-index: 100;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      outline: 2px solid var(--accent);
+    }
+    .sticker-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+    }
+    .ruler-h,
+    .ruler-v {
+      background: var(--ruler-bg);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .transparent-bg {
+      background-image:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+      background-size: 12px 12px;
+      background-position:
+        0 0,
+        0 6px,
+        6px -6px,
+        -6px 0px;
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(249, 115, 22, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, 0.06) 1px, transparent 1px);
+      background-size: var(--grid-size-x, 50px) var(--grid-size-y, 50px);
+      z-index: 0;
+    }
+    @media print {
+      body > *:not(#printArea) {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      #printArea .paper-sheet {
+        box-shadow: none !important;
+        margin: 0;
+        page-break-inside: avoid;
+      }
+    }
+    .sidebar-section {
+      transition: background 0.2s;
+    }
+    .sidebar-section:hover {
+      background: var(--bg-input);
+    }
+
+    /* ---- Mode toggle ---- */
+    .mode-tab {
+      flex: 1;
+      padding: 6px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s;
+      color: var(--text-muted);
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ---- Individual size panel ---- */
+    #individualSizePanel {
+      display: none;
+    }
+    #individualSizePanel.visible {
+      display: block;
+    }
+    #fixedSizePanel.hidden-panel {
+      display: none;
+    }
+
+    .sticker-size-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sticker-size-row:last-child {
+      border-bottom: none;
+    }
+    .sticker-size-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sticker-size-name {
+      flex: 1;
+      font-size: 10px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sticker-size-input {
+      width: 46px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 5px;
+      color: var(--text-primary);
+      font-size: 10px;
+      outline: none;
+      font-family: monospace;
+      text-align: center;
+    }
+    .sticker-size-input:focus {
+      border-color: var(--accent);
+    }
+    .sticker-size-sep {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    /* ---- Selected sticker highlight in individual mode ---- */
+    .thumb-item.size-active {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3);
+    }
+  </style> -->
   <body
     class="font-body bg-[var(--bg-app)] text-[var(--text-primary)] transition-colors duration-300"
   >
-    <!-- ========== TOP NAVBAR ========== -->
+    <!-- NAVBAR -->
     <header
       class="navbar fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3 border-b border-[var(--border)]"
     >
-      <!-- Logo -->
       <div class="flex items-center gap-2">
         <div
           class="logo-icon w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
@@ -52,10 +552,7 @@
           >Sticker Layout - Free</span
         >
       </div>
-
-      <!-- Actions -->
       <div class="flex items-center gap-2">
-        <!-- Sticker count indicator -->
         <div
           class="count-badge hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
         >
@@ -64,8 +561,6 @@
           ></span>
           <span id="stickerCountLabel">0 sticker dimuat</span>
         </div>
-
-        <!-- Dark mode toggle -->
         <button
           id="themeToggle"
           class="icon-btn p-2 rounded-lg"
@@ -100,8 +595,6 @@
             />
           </svg>
         </button>
-
-        <!-- Print -->
         <button
           id="btnPrint"
           class="icon-btn p-2 rounded-lg"
@@ -121,8 +614,6 @@
             />
           </svg>
         </button>
-
-        <!-- Download PNG -->
         <button
           id="btnDownload"
           class="action-btn px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2"
@@ -145,21 +636,19 @@
       </div>
     </header>
 
-    <!-- ========== MAIN LAYOUT ========== -->
+    <!-- MAIN -->
     <div class="main-layout pt-14 flex h-screen overflow-hidden">
-      <!-- ===== SIDEBAR ===== -->
+      <!-- SIDEBAR -->
       <aside
         class="sidebar w-72 flex-shrink-0 overflow-y-auto border-r border-[var(--border)] flex flex-col"
       >
-        <!-- Upload Section -->
+        <!-- Upload -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
           >
             Sticker Upload
           </h3>
-
-          <!-- Drop zone -->
           <div
             id="dropZone"
             class="drop-zone rounded-xl p-4 text-center cursor-pointer transition-all duration-200 mb-3"
@@ -195,14 +684,10 @@
               atau klik untuk browse
             </p>
           </div>
-
-          <!-- Thumbnail preview grid -->
           <div
             id="thumbnailGrid"
-            class="grid grid-cols-4 gap-1.5 max-h-32 overflow-y-auto"
+            class="grid grid-cols-4 gap-1.5 max-h-36 overflow-y-auto"
           ></div>
-
-          <!-- Upload actions -->
           <div class="flex gap-2 mt-2">
             <button
               id="btnClearStickers"
@@ -213,15 +698,13 @@
           </div>
         </div>
 
-        <!-- Paper Size Section -->
+        <!-- Paper Size -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
           >
             Ukuran Kertas
           </h3>
-
-          <!-- Preset buttons -->
           <div class="grid grid-cols-3 gap-1.5 mb-3" id="paperPresets">
             <button
               class="preset-btn active text-xs py-1.5 rounded-lg font-medium"
@@ -260,8 +743,6 @@
               Custom
             </button>
           </div>
-
-          <!-- Unit selector -->
           <div class="flex gap-1 mb-3 p-1 rounded-lg bg-[var(--bg-input)]">
             <button
               class="unit-btn flex-1 text-xs py-1 rounded-md font-medium active"
@@ -282,12 +763,10 @@
               px
             </button>
           </div>
-
-          <!-- W/H inputs -->
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="label-xs">Lebar</label>
-              <input
+              <label class="label-xs">Lebar</label
+              ><input
                 type="number"
                 id="paperWidth"
                 class="input-field w-full text-sm"
@@ -296,8 +775,8 @@
               />
             </div>
             <div>
-              <label class="label-xs">Tinggi</label>
-              <input
+              <label class="label-xs">Tinggi</label
+              ><input
                 type="number"
                 id="paperHeight"
                 class="input-field w-full text-sm"
@@ -308,53 +787,92 @@
           </div>
         </div>
 
-        <!-- Sticker Size Section -->
+        <!-- Sticker Size Mode Toggle -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
           >
             Ukuran Sticker
           </h3>
-          <div class="grid grid-cols-2 gap-2 mb-2">
-            <div>
-              <label class="label-xs">Lebar</label>
-              <input
-                type="number"
-                id="stickerWidth"
-                class="input-field w-full text-sm"
-                value="50"
-                min="1"
-              />
+
+          <!-- Mode tabs -->
+          <div class="flex gap-1 p-1 rounded-lg bg-[var(--bg-input)] mb-3">
+            <div id="modeFixed" class="mode-tab active">
+              📐 Fix (semua sama)
             </div>
-            <div>
-              <label class="label-xs">Tinggi</label>
-              <input
-                type="number"
-                id="stickerHeight"
-                class="input-field w-full text-sm"
-                value="50"
-                min="1"
-              />
+            <div id="modeIndividual" class="mode-tab">🎨 Individual</div>
+          </div>
+
+          <!-- Fixed size panel -->
+          <div id="fixedSizePanel">
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <div>
+                <label class="label-xs">Lebar</label
+                ><input
+                  type="number"
+                  id="stickerWidth"
+                  class="input-field w-full text-sm"
+                  value="50"
+                  min="1"
+                />
+              </div>
+              <div>
+                <label class="label-xs">Tinggi</label
+                ><input
+                  type="number"
+                  id="stickerHeight"
+                  class="input-field w-full text-sm"
+                  value="50"
+                  min="1"
+                />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer mt-1">
+              <div class="toggle-wrap relative">
+                <input type="checkbox" id="lockAspect" class="sr-only" />
+                <div
+                  class="toggle-track w-9 h-5 rounded-full transition-colors"
+                ></div>
+                <div
+                  class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
+                ></div>
+              </div>
+              <span class="text-xs text-[var(--text-secondary)]"
+                >Lock aspect ratio</span
+              >
+            </label>
+          </div>
+
+          <!-- Individual size panel -->
+          <div id="individualSizePanel">
+            <p class="text-xs text-[var(--text-muted)] mb-2">
+              Atur ukuran tiap sticker secara berbeda. Layout menggunakan ukuran
+              masing-masing.
+            </p>
+            <!-- Individual size list will be rendered here -->
+            <div id="individualSizeList" class="space-y-0"></div>
+            <p
+              id="individualEmptyMsg"
+              class="text-xs text-[var(--text-muted)] italic text-center py-3"
+            >
+              Upload sticker terlebih dahulu
+            </p>
+
+            <!-- Layout strategy for individual mode -->
+            <div class="mt-3 pt-3 border-t border-[var(--border)]">
+              <label class="label-xs mb-1">Strategi layout</label>
+              <select
+                id="individualStrategy"
+                class="input-field w-full text-xs"
+              >
+                <option value="sequence">Urut (repeat per baris)</option>
+                <option value="pack">Pack (isi kolom penuh)</option>
+              </select>
             </div>
           </div>
-          <!-- Lock aspect ratio -->
-          <label class="flex items-center gap-2 cursor-pointer mt-1">
-            <div class="toggle-wrap relative">
-              <input type="checkbox" id="lockAspect" class="sr-only" />
-              <div
-                class="toggle-track w-9 h-5 rounded-full transition-colors"
-              ></div>
-              <div
-                class="toggle-thumb absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform"
-              ></div>
-            </div>
-            <span class="text-xs text-[var(--text-secondary)]"
-              >Lock aspect ratio</span
-            >
-          </label>
         </div>
 
-        <!-- Gap Section -->
+        <!-- Gap -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
@@ -364,8 +882,8 @@
           <div class="space-y-2">
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label class="label-xs">Horizontal</label>
-                <span
+                <label class="label-xs">Horizontal</label
+                ><span
                   class="text-xs font-mono text-[var(--text-muted)]"
                   id="gapHLabel"
                   >5 mm</span
@@ -382,8 +900,8 @@
             </div>
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label class="label-xs">Vertikal</label>
-                <span
+                <label class="label-xs">Vertikal</label
+                ><span
                   class="text-xs font-mono text-[var(--text-muted)]"
                   id="gapVLabel"
                   >5 mm</span
@@ -398,11 +916,10 @@
                 value="5"
               />
             </div>
-            <!-- Margin -->
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label class="label-xs">Margin Kertas</label>
-                <span
+                <label class="label-xs">Margin Kertas</label
+                ><span
                   class="text-xs font-mono text-[var(--text-muted)]"
                   id="marginLabel"
                   >5 mm</span
@@ -420,7 +937,7 @@
           </div>
         </div>
 
-        <!-- Background Section -->
+        <!-- Background -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
@@ -458,7 +975,7 @@
           </label>
         </div>
 
-        <!-- Display Options -->
+        <!-- Display -->
         <div class="sidebar-section p-4 border-b border-[var(--border)]">
           <h3
             class="section-title text-xs font-semibold uppercase tracking-widest mb-3"
@@ -502,23 +1019,20 @@
             ↺ Reset Layout
           </button>
         </div>
-        <!-- footer -->
         <footer
-          class="flex flex-col gap-2 items-center justify-center items-center text-xs pb-3 font-semibold text-gray-700"
+          class="flex flex-col gap-2 items-center justify-center text-xs pb-3 font-semibold text-gray-700"
         >
           <p>Made with ♥ by :</p>
           <a href="https://instagram.com/kangujnx" target="_blank">kangujnx</a>
         </footer>
       </aside>
 
-      <!-- ===== PREVIEW AREA ===== -->
+      <!-- PREVIEW AREA -->
       <main class="flex-1 flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
-        <!-- Canvas toolbar -->
         <div
           class="canvas-toolbar flex items-center justify-between px-4 py-2 border-b border-[var(--border)]"
         >
           <div class="flex items-center gap-3">
-            <!-- Zoom controls -->
             <div
               class="flex items-center gap-1 rounded-lg bg-[var(--bg-input)] p-1"
             >
@@ -547,8 +1061,6 @@
               Fit
             </button>
           </div>
-
-          <!-- Info badges -->
           <div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
             <span
               id="gridInfoLabel"
@@ -562,54 +1074,42 @@
             >
           </div>
         </div>
-
-        <!-- Ruler + Canvas Wrapper -->
         <div
           id="canvasWrapper"
           class="flex-1 overflow-auto relative p-8"
           style="background: var(--bg-canvas)"
         >
-          <!-- Corner box (intersection of rulers) -->
           <div
             id="rulerCorner"
             class="ruler-corner absolute top-8 left-8 w-6 h-6 z-10 bg-[var(--bg-app)] border-r border-b border-[var(--border)]"
           ></div>
-
-          <!-- Horizontal Ruler -->
           <canvas
             id="rulerH"
             class="ruler-h absolute top-8 left-[3.5rem] h-6 z-10 pointer-events-none"
           ></canvas>
-
-          <!-- Vertical Ruler -->
           <canvas
             id="rulerV"
             class="ruler-v absolute top-[3.5rem] left-8 w-6 z-10 pointer-events-none"
           ></canvas>
-
-          <!-- Paper canvas container (with zoom transform origin) -->
           <div
             id="canvasContainer"
             class="ml-6 mt-6 relative inline-block"
             style="transform-origin: top left"
           >
-            <!-- The actual paper DOM element -->
             <div
               id="paperEl"
               class="paper-sheet relative overflow-hidden select-none"
               style="background: #ffffff"
-            >
-              <!-- Sticker items will be injected here -->
-            </div>
+            ></div>
           </div>
         </div>
       </main>
     </div>
 
-    <!-- ========== PRINT ONLY AREA ========== -->
+    <!-- PRINT AREA -->
     <div id="printArea" class="hidden print:block"></div>
 
-    <!-- ========== LOADING OVERLAY ========== -->
+    <!-- LOADING -->
     <div
       id="loadingOverlay"
       class="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 hidden"
@@ -626,7 +1126,948 @@
       </div>
     </div>
 
-    <!-- Script -->
-    <script src="script.js"></script>
-  </body>
+    <!-- <script>
+      "use strict";
+
+      const SCREEN_DPI = 96;
+      const PAPER_PRESETS = {
+        A4: [210, 297],
+        A5: [148, 210],
+        Letter: [215.9, 279.4],
+        A3: [297, 420],
+        "A3+": [329, 483],
+      };
+      const TO_PX = { mm: SCREEN_DPI / 25.4, cm: SCREEN_DPI / 2.54, px: 1 };
+
+      // ---- STATE ----
+      const state = {
+        stickers: [], // { id, src, name, indivW, indivH } — indivW/H in current unit
+        unit: "mm",
+        paperW: 210,
+        paperH: 297,
+        stickerW: 50,
+        stickerH: 50,
+        lockAspect: false,
+        gapH: 5,
+        gapV: 5,
+        margin: 5,
+        bgColor: "#ffffff",
+        bgTransparent: false,
+        snapGrid: true,
+        showRuler: true,
+        zoom: 1.0,
+        placed: [],
+        sizeMode: "fixed", // "fixed" | "individual"
+        indivStrategy: "sequence",
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        dropZone: $("dropZone"),
+        fileInput: $("fileInput"),
+        thumbnailGrid: $("thumbnailGrid"),
+        btnClear: $("btnClearStickers"),
+        paperWidth: $("paperWidth"),
+        paperHeight: $("paperHeight"),
+        stickerWidth: $("stickerWidth"),
+        stickerHeight: $("stickerHeight"),
+        lockAspect: $("lockAspect"),
+        gapH: $("gapH"),
+        gapV: $("gapV"),
+        paperMargin: $("paperMargin"),
+        gapHLabel: $("gapHLabel"),
+        gapVLabel: $("gapVLabel"),
+        marginLabel: $("marginLabel"),
+        bgColor: $("bgColor"),
+        bgColorText: $("bgColorText"),
+        bgTransparent: $("bgTransparent"),
+        showGrid: $("showGrid"),
+        showRuler: $("showRuler"),
+        btnReset: $("btnReset"),
+        btnPrint: $("btnPrint"),
+        btnDownload: $("btnDownload"),
+        themeToggle: $("themeToggle"),
+        iconSun: $("iconSun"),
+        iconMoon: $("iconMoon"),
+        btnZoomIn: $("btnZoomIn"),
+        btnZoomOut: $("btnZoomOut"),
+        btnZoomFit: $("btnZoomFit"),
+        zoomLabel: $("zoomLabel"),
+        canvasWrapper: $("canvasWrapper"),
+        canvasContainer: $("canvasContainer"),
+        paperEl: $("paperEl"),
+        rulerH: $("rulerH"),
+        rulerV: $("rulerV"),
+        rulerCorner: $("rulerCorner"),
+        gridInfoLabel: $("gridInfoLabel"),
+        fitCountLabel: $("fitCountLabel"),
+        stickerCountLabel: $("stickerCountLabel"),
+        loadingOverlay: $("loadingOverlay"),
+        modeFixed: $("modeFixed"),
+        modeIndividual: $("modeIndividual"),
+        fixedSizePanel: $("fixedSizePanel"),
+        individualSizePanel: $("individualSizePanel"),
+        individualSizeList: $("individualSizeList"),
+        individualEmptyMsg: $("individualEmptyMsg"),
+        individualStrategy: $("individualStrategy"),
+      };
+
+      // ---- UTILS ----
+      function toPx(val) {
+        return val * TO_PX[state.unit];
+      }
+      function uid() {
+        return Math.random().toString(36).slice(2, 9);
+      }
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+      function setLoading(show) {
+        els.loadingOverlay.classList.toggle("hidden", !show);
+      }
+      function round2(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      // ---- THEME ----
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        els.iconSun.classList.toggle("hidden", !dark);
+        els.iconMoon.classList.toggle("hidden", dark);
+        localStorage.setItem("sp_theme", dark ? "dark" : "light");
+        drawRulers();
+      }
+      els.themeToggle.addEventListener("click", () =>
+        applyTheme(!document.documentElement.classList.contains("dark")),
+      );
+      applyTheme(localStorage.getItem("sp_theme") === "dark");
+
+      // ---- SIZE MODE TOGGLE ----
+      els.modeFixed.addEventListener("click", () => setSizeMode("fixed"));
+      els.modeIndividual.addEventListener("click", () =>
+        setSizeMode("individual"),
+      );
+
+      function setSizeMode(mode) {
+        state.sizeMode = mode;
+        els.modeFixed.classList.toggle("active", mode === "fixed");
+        els.modeIndividual.classList.toggle("active", mode === "individual");
+
+        if (mode === "fixed") {
+          els.fixedSizePanel.classList.remove("hidden-panel");
+          els.individualSizePanel.classList.remove("visible");
+        } else {
+          els.fixedSizePanel.classList.add("hidden-panel");
+          els.individualSizePanel.classList.add("visible");
+          renderIndividualSizeList();
+        }
+        renderLayout();
+      }
+
+      els.individualStrategy.addEventListener("change", () => {
+        state.indivStrategy = els.individualStrategy.value;
+        renderLayout();
+      });
+
+      // ---- RENDER INDIVIDUAL SIZE LIST ----
+      function renderIndividualSizeList() {
+        const list = els.individualSizeList;
+        list.innerHTML = "";
+
+        if (state.stickers.length === 0) {
+          els.individualEmptyMsg.style.display = "block";
+          return;
+        }
+        els.individualEmptyMsg.style.display = "none";
+
+        state.stickers.forEach((sticker) => {
+          const row = document.createElement("div");
+          row.className = "sticker-size-row";
+
+          const img = document.createElement("img");
+          img.src = sticker.src;
+          img.className = "sticker-size-thumb";
+
+          const name = document.createElement("div");
+          name.className = "sticker-size-name";
+          name.textContent = sticker.name.replace(/\.[^.]+$/, "");
+          name.title = sticker.name;
+
+          const wInput = document.createElement("input");
+          wInput.type = "number";
+          wInput.className = "sticker-size-input";
+          wInput.value = sticker.indivW || state.stickerW;
+          wInput.min = 1;
+          wInput.placeholder = "W";
+          wInput.title = "Lebar sticker";
+
+          const sep = document.createElement("span");
+          sep.className = "sticker-size-sep";
+          sep.textContent = "×";
+
+          const hInput = document.createElement("input");
+          hInput.type = "number";
+          hInput.className = "sticker-size-input";
+          hInput.value = sticker.indivH || state.stickerH;
+          hInput.min = 1;
+          hInput.placeholder = "H";
+          hInput.title = "Tinggi sticker";
+
+          const unitLabel = document.createElement("span");
+          unitLabel.className = "sticker-size-sep";
+          unitLabel.textContent = state.unit;
+          unitLabel.style.fontSize = "8px";
+
+          wInput.addEventListener("input", () => {
+            sticker.indivW = parseFloat(wInput.value) || state.stickerW;
+            updateThumbBadge(sticker);
+            renderLayout();
+          });
+          hInput.addEventListener("input", () => {
+            sticker.indivH = parseFloat(hInput.value) || state.stickerH;
+            updateThumbBadge(sticker);
+            renderLayout();
+          });
+
+          row.appendChild(img);
+          row.appendChild(name);
+          row.appendChild(wInput);
+          row.appendChild(sep);
+          row.appendChild(hInput);
+          row.appendChild(unitLabel);
+          list.appendChild(row);
+        });
+      }
+
+      function updateThumbBadge(sticker) {
+        const thumb = els.thumbnailGrid.querySelector(
+          `[data-id="${sticker.id}"]`,
+        );
+        if (!thumb) return;
+        let badge = thumb.querySelector(".thumb-size-badge");
+        if (state.sizeMode === "individual") {
+          if (!badge) {
+            badge = document.createElement("div");
+            badge.className = "thumb-size-badge";
+            thumb.appendChild(badge);
+          }
+          badge.textContent = `${round2(sticker.indivW)}×${round2(sticker.indivH)}`;
+        } else {
+          if (badge) badge.remove();
+        }
+      }
+
+      function updateAllThumbBadges() {
+        state.stickers.forEach((s) => updateThumbBadge(s));
+      }
+
+      // ---- UNIT ----
+      document.querySelectorAll(".unit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const newUnit = btn.dataset.unit;
+          if (newUnit === state.unit) return;
+          const factor = TO_PX[state.unit] / TO_PX[newUnit];
+          state.paperW = round2(state.paperW * factor);
+          state.paperH = round2(state.paperH * factor);
+          state.stickerW = round2(state.stickerW * factor);
+          state.stickerH = round2(state.stickerH * factor);
+          state.gapH = round2(state.gapH * factor);
+          state.gapV = round2(state.gapV * factor);
+          state.margin = round2(state.margin * factor);
+
+          // Convert individual sizes too
+          state.stickers.forEach((s) => {
+            s.indivW = round2((s.indivW || state.stickerW / factor) * factor);
+            s.indivH = round2((s.indivH || state.stickerH / factor) * factor);
+          });
+
+          state.unit = newUnit;
+          els.paperWidth.value = state.paperW;
+          els.paperHeight.value = state.paperH;
+          els.stickerWidth.value = state.stickerW;
+          els.stickerHeight.value = state.stickerH;
+          els.gapH.value = state.gapH;
+          els.gapV.value = state.gapV;
+          els.paperMargin.value = state.margin;
+
+          document
+            .querySelectorAll(".unit-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateGapLabels();
+          if (state.sizeMode === "individual") renderIndividualSizeList();
+          renderLayout();
+        });
+      });
+
+      // ---- PAPER PRESETS ----
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".preset-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const preset = btn.dataset.preset;
+          if (preset === "Custom") return;
+          const [w, h] = PAPER_PRESETS[preset];
+          const factor = (1 / TO_PX["mm"]) * TO_PX[state.unit];
+          state.paperW = round2(w * factor);
+          state.paperH = round2(h * factor);
+          els.paperWidth.value = state.paperW;
+          els.paperHeight.value = state.paperH;
+          renderLayout();
+        });
+      });
+
+      // ---- PAPER SIZE INPUTS ----
+      function onPaperInput() {
+        state.paperW = parseFloat(els.paperWidth.value) || state.paperW;
+        state.paperH = parseFloat(els.paperHeight.value) || state.paperH;
+        renderLayout();
+      }
+      els.paperWidth.addEventListener("input", onPaperInput);
+      els.paperHeight.addEventListener("input", onPaperInput);
+
+      // ---- STICKER SIZE (FIXED MODE) ----
+      els.stickerWidth.addEventListener("input", () => {
+        const newW = parseFloat(els.stickerWidth.value) || state.stickerW;
+        if (state.lockAspect && state.stickerW !== 0) {
+          state.stickerH = round2(newW * (state.stickerH / state.stickerW));
+          els.stickerHeight.value = state.stickerH;
+        }
+        state.stickerW = newW;
+        renderLayout();
+      });
+      els.stickerHeight.addEventListener("input", () => {
+        const newH = parseFloat(els.stickerHeight.value) || state.stickerH;
+        if (state.lockAspect && state.stickerH !== 0) {
+          state.stickerW = round2(newH * (state.stickerW / state.stickerH));
+          els.stickerWidth.value = state.stickerW;
+        }
+        state.stickerH = newH;
+        renderLayout();
+      });
+      els.lockAspect.addEventListener("change", () => {
+        state.lockAspect = els.lockAspect.checked;
+      });
+
+      // ---- GAP ----
+      function updateGapLabels() {
+        els.gapHLabel.textContent = `${state.gapH} ${state.unit}`;
+        els.gapVLabel.textContent = `${state.gapV} ${state.unit}`;
+        els.marginLabel.textContent = `${state.margin} ${state.unit}`;
+      }
+      els.gapH.addEventListener("input", () => {
+        state.gapH = parseFloat(els.gapH.value);
+        updateGapLabels();
+        renderLayout();
+      });
+      els.gapV.addEventListener("input", () => {
+        state.gapV = parseFloat(els.gapV.value);
+        updateGapLabels();
+        renderLayout();
+      });
+      els.paperMargin.addEventListener("input", () => {
+        state.margin = parseFloat(els.paperMargin.value);
+        updateGapLabels();
+        renderLayout();
+      });
+
+      // ---- BACKGROUND ----
+      els.bgColor.addEventListener("input", () => {
+        state.bgColor = els.bgColor.value;
+        els.bgColorText.value = state.bgColor;
+        applyBackground();
+      });
+      els.bgColorText.addEventListener("input", () => {
+        const val = els.bgColorText.value;
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          state.bgColor = val;
+          els.bgColor.value = val;
+          applyBackground();
+        }
+      });
+      els.bgTransparent.addEventListener("change", () => {
+        state.bgTransparent = els.bgTransparent.checked;
+        applyBackground();
+      });
+      function applyBackground() {
+        if (state.bgTransparent) {
+          els.paperEl.style.background = "transparent";
+          els.paperEl.classList.add("transparent-bg");
+        } else {
+          els.paperEl.style.background = state.bgColor;
+          els.paperEl.classList.remove("transparent-bg");
+        }
+      }
+
+      // ---- DISPLAY ----
+      els.showGrid.addEventListener("change", () => {
+        state.snapGrid = els.showGrid.checked;
+        updateGridOverlay();
+      });
+      els.showRuler.addEventListener("change", () => {
+        state.showRuler = els.showRuler.checked;
+        els.rulerH.style.display = state.showRuler ? "" : "none";
+        els.rulerV.style.display = state.showRuler ? "" : "none";
+        els.rulerCorner.style.display = state.showRuler ? "" : "none";
+        drawRulers();
+      });
+
+      // ---- UPLOAD ----
+      els.dropZone.addEventListener("click", () => els.fileInput.click());
+      els.dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        els.dropZone.classList.add("drag-over");
+      });
+      els.dropZone.addEventListener("dragleave", () =>
+        els.dropZone.classList.remove("drag-over"),
+      );
+      els.dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        els.dropZone.classList.remove("drag-over");
+        handleFiles(e.dataTransfer.files);
+      });
+      els.fileInput.addEventListener("change", () => {
+        handleFiles(els.fileInput.files);
+        els.fileInput.value = "";
+      });
+
+      function handleFiles(fileList) {
+        const files = Array.from(fileList).filter((f) =>
+          f.type.startsWith("image/"),
+        );
+        if (!files.length) return;
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const sticker = {
+              id: uid(),
+              src: e.target.result,
+              name: file.name,
+              indivW: state.stickerW, // default to current fixed size
+              indivH: state.stickerH,
+            };
+            state.stickers.push(sticker);
+            addThumbnail(sticker);
+            if (state.sizeMode === "individual") renderIndividualSizeList();
+            renderLayout();
+            updateStickerCount();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function addThumbnail(sticker) {
+        const div = document.createElement("div");
+        div.className = "thumb-item";
+        div.dataset.id = sticker.id;
+
+        const img = document.createElement("img");
+        img.src = sticker.src;
+        img.alt = sticker.name;
+        img.title = sticker.name;
+
+        const removeBtn = document.createElement("div");
+        removeBtn.className = "thumb-remove";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeSticker(sticker.id);
+        });
+
+        div.appendChild(img);
+        div.appendChild(removeBtn);
+        els.thumbnailGrid.appendChild(div);
+
+        if (state.sizeMode === "individual") updateThumbBadge(sticker);
+      }
+
+      function removeSticker(id) {
+        state.stickers = state.stickers.filter((s) => s.id !== id);
+        const thumb = els.thumbnailGrid.querySelector(`[data-id="${id}"]`);
+        if (thumb) thumb.remove();
+        if (state.sizeMode === "individual") renderIndividualSizeList();
+        renderLayout();
+        updateStickerCount();
+      }
+
+      els.btnClear.addEventListener("click", () => {
+        state.stickers = [];
+        state.placed = [];
+        els.thumbnailGrid.innerHTML = "";
+        if (state.sizeMode === "individual") renderIndividualSizeList();
+        renderLayout();
+        updateStickerCount();
+      });
+
+      function updateStickerCount() {
+        els.stickerCountLabel.textContent = `${state.stickers.length} sticker dimuat`;
+        if (state.sizeMode === "individual") {
+          els.individualEmptyMsg.style.display =
+            state.stickers.length === 0 ? "block" : "none";
+        }
+      }
+
+      // ---- ZOOM ----
+      const ZOOM_STEP = 0.1,
+        ZOOM_MIN = 0.2,
+        ZOOM_MAX = 3.0;
+      function setZoom(z) {
+        state.zoom = clamp(z, ZOOM_MIN, ZOOM_MAX);
+        els.canvasContainer.style.transform = `scale(${state.zoom})`;
+        els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+        drawRulers();
+      }
+      els.btnZoomIn.addEventListener("click", () =>
+        setZoom(state.zoom + ZOOM_STEP),
+      );
+      els.btnZoomOut.addEventListener("click", () =>
+        setZoom(state.zoom - ZOOM_STEP),
+      );
+      els.btnZoomFit.addEventListener("click", fitZoom);
+      function fitZoom() {
+        const wrapper = els.canvasWrapper;
+        const paperPxW = toPx(state.paperW);
+        const paperPxH = toPx(state.paperH);
+        const z = Math.min(
+          (wrapper.clientWidth - 100) / paperPxW,
+          (wrapper.clientHeight - 100) / paperPxH,
+          1.5,
+        );
+        setZoom(z);
+      }
+      els.canvasWrapper.addEventListener(
+        "wheel",
+        (e) => {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            setZoom(state.zoom + (e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP));
+          }
+        },
+        { passive: false },
+      );
+
+      // ============================================================
+      // CORE LAYOUT RENDERING
+      // ============================================================
+
+      function renderLayout() {
+        const paperPxW = toPx(state.paperW);
+        const paperPxH = toPx(state.paperH);
+        const marginPx = toPx(state.margin);
+        const gapHpx = toPx(state.gapH);
+        const gapVpx = toPx(state.gapV);
+
+        els.paperEl.style.width = `${paperPxW}px`;
+        els.paperEl.style.height = `${paperPxH}px`;
+        applyBackground();
+
+        const availW = paperPxW - marginPx * 2;
+        const availH = paperPxH - marginPx * 2;
+
+        if (state.sizeMode === "fixed") {
+          renderFixed(availW, availH, marginPx, gapHpx, gapVpx);
+        } else {
+          renderIndividual(availW, availH, marginPx, gapHpx, gapVpx);
+        }
+
+        updateGridOverlay();
+        drawRulers();
+        updateAllThumbBadges();
+      }
+
+      // ---- FIXED MODE ----
+      function renderFixed(availW, availH, marginPx, gapHpx, gapVpx) {
+        const stickerPxW = toPx(state.stickerW);
+        const stickerPxH = toPx(state.stickerH);
+        const cols = Math.max(
+          1,
+          Math.floor((availW + gapHpx) / (stickerPxW + gapHpx)),
+        );
+        const rows = Math.max(
+          1,
+          Math.floor((availH + gapVpx) / (stickerPxH + gapVpx)),
+        );
+        const totalSlots = cols * rows;
+
+        els.gridInfoLabel.textContent = `${cols} kolom × ${rows} baris`;
+        els.fitCountLabel.textContent = `${totalSlots} sticker muat`;
+        els.stickerCountLabel.textContent = `${state.stickers.length} sticker — ${totalSlots} slot`;
+
+        const newPlaced = [];
+        if (state.stickers.length > 0) {
+          for (let i = 0; i < totalSlots; i++) {
+            const sticker = state.stickers[i % state.stickers.length];
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const x = marginPx + col * (stickerPxW + gapHpx);
+            const y = marginPx + row * (stickerPxH + gapVpx);
+            const existing = state.placed.find(
+              (p) => p.slot === i && p.stickerId === sticker.id,
+            );
+            if (existing) newPlaced.push({ ...existing });
+            else
+              newPlaced.push({
+                id: uid(),
+                slot: i,
+                stickerId: sticker.id,
+                x,
+                y,
+                w: stickerPxW,
+                h: stickerPxH,
+              });
+          }
+        }
+        state.placed = newPlaced;
+        renderStickerDom();
+      }
+
+      // ---- INDIVIDUAL MODE ----
+      function renderIndividual(availW, availH, marginPx, gapHpx, gapVpx) {
+        if (state.stickers.length === 0) {
+          state.placed = [];
+          renderStickerDom();
+          els.gridInfoLabel.textContent = `— kolom × — baris`;
+          els.fitCountLabel.textContent = `— sticker muat`;
+          els.stickerCountLabel.textContent = `0 sticker dimuat`;
+          return;
+        }
+
+        const newPlaced = [];
+        let totalFit = 0;
+
+        if (state.indivStrategy === "sequence") {
+          // Strategy: lay out stickers in sequence, each sticker type takes up a row section
+          // Row height is determined by the sticker placed in that row (one sticker type per row, tiled horizontally)
+          let y = marginPx;
+          let stickerIdx = 0;
+          let rowCount = 0;
+          let colCount = 0;
+
+          while (
+            y +
+              toPx(
+                state.stickers[stickerIdx % state.stickers.length].indivH ||
+                  state.stickerH,
+              ) <=
+            marginPx + availH
+          ) {
+            const sticker = state.stickers[stickerIdx % state.stickers.length];
+            const sw = toPx(sticker.indivW || state.stickerW);
+            const sh = toPx(sticker.indivH || state.stickerH);
+
+            if (y + sh > marginPx + availH) break;
+
+            // How many fit in this row?
+            const colsInRow = Math.max(
+              1,
+              Math.floor((availW + gapHpx) / (sw + gapHpx)),
+            );
+            colCount = Math.max(colCount, colsInRow);
+
+            for (let c = 0; c < colsInRow; c++) {
+              const x = marginPx + c * (sw + gapHpx);
+              const slot = newPlaced.length;
+              const existing = state.placed.find(
+                (p) => p.slot === slot && p.stickerId === sticker.id,
+              );
+              if (existing) newPlaced.push({ ...existing });
+              else
+                newPlaced.push({
+                  id: uid(),
+                  slot,
+                  stickerId: sticker.id,
+                  x,
+                  y,
+                  w: sw,
+                  h: sh,
+                });
+              totalFit++;
+            }
+
+            y += sh + gapVpx;
+            rowCount++;
+            stickerIdx++;
+          }
+
+          els.gridInfoLabel.textContent = `${colCount} kolom × ${rowCount} baris`;
+        } else {
+          // Strategy: "pack" — fill columns greedily
+          // We use a simple strip packing: go column by column, stacking stickers
+          let x = marginPx;
+          let colCount = 0;
+          let rowCount = 0;
+
+          while (x < marginPx + availW) {
+            // Pick next sticker (cycle)
+            const sticker = state.stickers[colCount % state.stickers.length];
+            const sw = toPx(sticker.indivW || state.stickerW);
+            if (x + sw > marginPx + availW) break;
+
+            let y = marginPx;
+            let rowsInCol = 0;
+            while (y < marginPx + availH) {
+              const sh = toPx(sticker.indivH || state.stickerH);
+              if (y + sh > marginPx + availH) break;
+              const slot = newPlaced.length;
+              const existing = state.placed.find(
+                (p) => p.slot === slot && p.stickerId === sticker.id,
+              );
+              if (existing) newPlaced.push({ ...existing });
+              else
+                newPlaced.push({
+                  id: uid(),
+                  slot,
+                  stickerId: sticker.id,
+                  x,
+                  y,
+                  w: sw,
+                  h: sh,
+                });
+              totalFit++;
+              y += sh + gapVpx;
+              rowsInCol++;
+            }
+            rowCount = Math.max(rowCount, rowsInCol);
+            x += sw + gapHpx;
+            colCount++;
+          }
+
+          els.gridInfoLabel.textContent = `${colCount} kolom × ${rowCount} baris`;
+        }
+
+        els.fitCountLabel.textContent = `${totalFit} sticker muat`;
+        els.stickerCountLabel.textContent = `${state.stickers.length} jenis — ${totalFit} slot`;
+        state.placed = newPlaced;
+        renderStickerDom();
+      }
+
+      // ---- RENDER DOM ----
+      function renderStickerDom() {
+        els.paperEl
+          .querySelectorAll(".sticker-item")
+          .forEach((el) => el.remove());
+        state.placed.forEach((p) => {
+          const sticker = state.stickers.find((s) => s.id === p.stickerId);
+          if (!sticker) return;
+          const div = document.createElement("div");
+          div.className = "sticker-item";
+          div.dataset.placedId = p.id;
+          div.style.left = `${p.x}px`;
+          div.style.top = `${p.y}px`;
+          div.style.width = `${p.w}px`;
+          div.style.height = `${p.h}px`;
+          const img = document.createElement("img");
+          img.src = sticker.src;
+          img.alt = sticker.name;
+          img.draggable = false;
+          div.appendChild(img);
+          els.paperEl.appendChild(div);
+          makeDraggable(div, p);
+        });
+      }
+
+      // ---- DRAG ----
+      function makeDraggable(el, placedObj) {
+        let startX, startY, origX, origY;
+        const paperPxW = () => toPx(state.paperW);
+        const paperPxH = () => toPx(state.paperH);
+        el.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          el.classList.add("dragging");
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = placedObj.x;
+          origY = placedObj.y;
+          const onMove = (mv) => {
+            const dx = (mv.clientX - startX) / state.zoom;
+            const dy = (mv.clientY - startY) / state.zoom;
+            let newX = clamp(origX + dx, 0, paperPxW() - placedObj.w);
+            let newY = clamp(origY + dy, 0, paperPxH() - placedObj.h);
+            if (state.snapGrid) {
+              const snapX = toPx(state.stickerW + state.gapH);
+              const snapY = toPx(state.stickerH + state.gapV);
+              newX = Math.round(newX / snapX) * snapX;
+              newY = Math.round(newY / snapY) * snapY;
+            }
+            placedObj.x = newX;
+            placedObj.y = newY;
+            el.style.left = `${newX}px`;
+            el.style.top = `${newY}px`;
+          };
+          const onUp = () => {
+            el.classList.remove("dragging");
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+          };
+          document.addEventListener("mousemove", onMove);
+          document.addEventListener("mouseup", onUp);
+        });
+      }
+
+      // ---- GRID OVERLAY ----
+      function updateGridOverlay() {
+        const existing = els.paperEl.querySelector(".grid-overlay");
+        if (existing) existing.remove();
+        if (!state.snapGrid || state.placed.length === 0) return;
+        // Only show grid in fixed mode; individual mode has variable sizes
+        if (state.sizeMode !== "fixed") return;
+        const gx = toPx(state.stickerW + state.gapH);
+        const gy = toPx(state.stickerH + state.gapV);
+        const overlay = document.createElement("div");
+        overlay.className = "grid-overlay";
+        overlay.style.setProperty("--grid-size-x", `${gx}px`);
+        overlay.style.setProperty("--grid-size-y", `${gy}px`);
+        els.paperEl.insertBefore(overlay, els.paperEl.firstChild);
+      }
+
+      // ---- RULERS ----
+      function drawRulers() {
+        if (!state.showRuler) return;
+        const paperPxW = toPx(state.paperW);
+        const paperPxH = toPx(state.paperH);
+        const dark = document.documentElement.classList.contains("dark");
+        const tickColor = dark ? "#57534e" : "#a8a29e";
+        const labelColor = dark ? "#6b7280" : "#9ca3af";
+        const bgColor = dark ? "#1e1c1b" : "#f8f7f5";
+
+        const canH = els.rulerH;
+        canH.width = Math.ceil(paperPxW * state.zoom) + 60;
+        canH.height = 24;
+        const ctxH = canH.getContext("2d");
+        ctxH.clearRect(0, 0, canH.width, canH.height);
+        ctxH.fillStyle = bgColor;
+        ctxH.fillRect(0, 0, canH.width, canH.height);
+        drawRulerAxis(ctxH, paperPxW * state.zoom, "h", tickColor, labelColor);
+
+        const canV = els.rulerV;
+        canV.width = 24;
+        canV.height = Math.ceil(paperPxH * state.zoom) + 60;
+        const ctxV = canV.getContext("2d");
+        ctxV.clearRect(0, 0, canV.width, canV.height);
+        ctxV.fillStyle = bgColor;
+        ctxV.fillRect(0, 0, canV.width, canV.height);
+        drawRulerAxis(ctxV, paperPxH * state.zoom, "v", tickColor, labelColor);
+      }
+
+      function drawRulerAxis(ctx, totalPx, axis, tickColor, labelColor) {
+        const pxPerUnit = TO_PX[state.unit] * state.zoom;
+        let tick = 1;
+        for (const c of [1, 2, 5, 10, 25, 50, 100]) {
+          if (c * pxPerUnit >= 50) {
+            tick = c;
+            break;
+          }
+          tick = c;
+        }
+        ctx.strokeStyle = tickColor;
+        ctx.fillStyle = labelColor;
+        ctx.font = "9px DM Sans, sans-serif";
+        ctx.lineWidth = 1;
+        const maxVal = totalPx / pxPerUnit;
+        for (let v = 0; v <= maxVal + tick; v += tick) {
+          const pos = Math.round(v * pxPerUnit);
+          const isMajor = v % (tick * 5) === 0;
+          const tickLen = isMajor ? 10 : 5;
+          ctx.beginPath();
+          if (axis === "h") {
+            ctx.moveTo(pos, 24 - tickLen);
+            ctx.lineTo(pos, 24);
+          } else {
+            ctx.moveTo(24 - tickLen, pos);
+            ctx.lineTo(24, pos);
+          }
+          ctx.stroke();
+          if (isMajor) {
+            ctx.save();
+            if (axis === "h") ctx.fillText(v, pos + 2, 11);
+            else {
+              ctx.translate(11, pos - 2);
+              ctx.rotate(-Math.PI / 2);
+              ctx.fillText(v, 0, 0);
+            }
+            ctx.restore();
+          }
+        }
+      }
+
+      // ---- RESET ----
+      els.btnReset.addEventListener("click", () => {
+        state.placed = [];
+        renderLayout();
+      });
+
+      // ---- PRINT ----
+      els.btnPrint.addEventListener("click", () => {
+        const printArea = $("printArea");
+        const clone = els.paperEl.cloneNode(true);
+        clone.style.transform = "none";
+        clone.classList.remove("transparent-bg");
+        printArea.innerHTML = "";
+        printArea.appendChild(clone);
+        window.print();
+      });
+
+      // ---- DOWNLOAD ----
+      els.btnDownload.addEventListener("click", async () => {
+        setLoading(true);
+        try {
+          const paperPxW = Math.round(toPx(state.paperW));
+          const paperPxH = Math.round(toPx(state.paperH));
+          const canvas = document.createElement("canvas");
+          canvas.width = paperPxW;
+          canvas.height = paperPxH;
+          const ctx = canvas.getContext("2d");
+          if (state.bgTransparent) ctx.clearRect(0, 0, paperPxW, paperPxH);
+          else {
+            ctx.fillStyle = state.bgColor;
+            ctx.fillRect(0, 0, paperPxW, paperPxH);
+          }
+          await Promise.all(
+            state.placed.map(
+              (p) =>
+                new Promise((resolve) => {
+                  const sticker = state.stickers.find(
+                    (s) => s.id === p.stickerId,
+                  );
+                  if (!sticker) return resolve();
+                  const img = new Image();
+                  img.onload = () => {
+                    ctx.drawImage(img, p.x, p.y, p.w, p.h);
+                    resolve();
+                  };
+                  img.onerror = resolve;
+                  img.src = sticker.src;
+                }),
+            ),
+          );
+          const link = document.createElement("a");
+          link.download = "stickerpress-layout.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        } catch (err) {
+          alert("Gagal mengunduh: " + err.message);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      // ---- RESIZE ----
+      let resizeTimeout;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(drawRulers, 150);
+      });
+
+      // ---- INIT ----
+      (function init() {
+        updateGapLabels();
+        renderLayout();
+        setTimeout(fitZoom, 100);
+      })();
+    </script> -->
+  
+</body>
 </html>
